@@ -4,7 +4,7 @@ LIBS = -lpcap
 
 TARGET = arp_task
 
-SRCS = main.cpp mac_addr.cpp arp.cpp
+SRCS = main.cpp mac_addr.cpp arp.cpp err.cpp
 OBJS = $(SRCS:.cpp=.o)
 
 $(TARGET): $(OBJS)

@@ -11,4 +11,5 @@ pcap_t* ReturnPcap(int cnt,char* name){
         fprintf(stderr, "Could not open device %s: %s\n", pcap, errbuf);
         exit(1);
     }
+    return pcap;
 }

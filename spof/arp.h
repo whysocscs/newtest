@@ -1,11 +1,14 @@
 #pragma once
 #include <pcap.h>
+#include <time.h>
 #include <cstdio>
 #include <cstring>
 #include <netinet/in.h>
 #include <arpa/inet.h>
 #include <unistd.h>
 #include <time.h>
+#include <vector>   
+#include <stdlib.h>
 #include "mac_addr.h"
 #include "eth.h"
 
@@ -30,10 +33,12 @@ struct ip_collection{
 	uint32_t targetip;
 	uint8_t sendmac[6];
 	uint8_t targetmac[6];
+	uint8_t mymac[6];
 };
-total_Arp Arp_Request(char* sendip , char* reip,char* name);
-void Arp_Reply(pcap_t* pcap ,uint8_t* s_mac,char* sendip , char* reip,char* name );
+total_Arp Arp_Request(uint32_t sendip , uint32_t reip,char* name);
 void makeuint8_tmac(uint8_t* recv_mac, char* name);
-uint8_t* get_target_mac_by_arp(pcap_t* pcap, char* target_ip_str, total_Arp packet);
-void infetarp(pcap_t* pacp, uint8_t* s_mac, char *sendip, char * targetip, char *name);
-void makecollet(ip_collection* collete, pcap_t * pcap, int cnt, char** argv, char *name);
+uint8_t* get_target_mac_by_arp(pcap_t* pcap,uint32_t sender_ip ,uint32_t target_ip, total_Arp packet);
+total_Arp Arp_Reply(uint32_t sender_ip ,uint8_t* s_mac, uint32_t target_ip, char* name );
+void makecollet(ip_collection* collete, pcap_t* pcap, int cnt, char** argv, char *name);
+void infect(ip_collection * collete, pcap_t * pcap, int cnt, char *name);
+void receiveandsend(pcap_t* pcap, ip_collection* collect, int pair_cnt, char* name);
